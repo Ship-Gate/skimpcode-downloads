@@ -1,0 +1,28 @@
+name: Bug report
+description: Something broke
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Leave out keys, private code and personal details.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What you did, what you expected and what you got.
+    validations:
+      required: true
+  - type: dropdown
+    id: runs-on
+    attributes:
+      label: What was it running on?
+      options: [Claude Code, Codex, Antigravity, API key, Local model, Not sure]
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: SkimpCode and macOS versions
+      placeholder: SkimpCode 3.0.8, macOS 26.1
+    validations:
+      required: true
