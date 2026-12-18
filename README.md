@@ -5,7 +5,7 @@
 <h3 align="center">SkimpCode brings your coding agents together on Mac.<br>Antigravity, OpenRouter, local agents, Claude Code and Codex are all welcome.</h3>
 
 <p align="center">
-  <a href="https://skimpcode.pages.dev/">Visit SkimpCode</a> ·
+  <a href="https://skimpcode.com/">Visit SkimpCode</a> ·
   <a href="#-page-one">Read the comic</a> ·
   <a href="#night-shift">Night Shift</a> ·
   <a href="#plug-in-the-plan-you-already-have">Use your plan</a> ·
@@ -62,7 +62,7 @@ Pin “Fix checkout on retry two” in **Settings → Night Shift**, set your wa
 
 Project edits stay on a separate local branch. Autopilot can try finished pages on an unlocked, idle Mac. In the morning, open `REPORT.md` to see what’s **Done**, what **Needs you** and what’s **Unfinished**. Review the diff before applying changes.
 
-[See the sample morning report](https://skimpcode.pages.dev/#night)
+[See the sample morning report](https://skimpcode.com/#night)
 
 ## Tale of the tape
 
@@ -90,9 +90,9 @@ Cost is what the same tokens would cost at API prices. On a subscription you don
 | **Needs** | A Mac with Apple silicon |
 | **Skimmer** | In the next release |
 
-**[Download SkimpCode 3.0.7 for Mac](https://github.com/Ship-Gate/skimpcode-downloads/releases/latest)**. Skimmer and Night Shift are coming in the next release. To try Skimmer once it ships, follow these steps.
+**[Download SkimpCode for Mac at skimpcode.com](https://skimpcode.com/#download)**. Skimmer and Night Shift are coming in the next release. To try Skimmer once it ships, follow these steps.
 
-1. Download its ZIP from [Releases](../../releases).
+1. Download the ZIP from [skimpcode.com](https://skimpcode.com/#download).
 2. Drag the app into **Applications** and open it.
 3. Choose **Skimmer**, then ask for something.
 
