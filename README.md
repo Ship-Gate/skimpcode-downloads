@@ -2,10 +2,12 @@
   <img src="art/cover.webp" alt="Comic book cover. SkimpCode, issue no. 1, free, starring Skimmer: a small hooded figure with glowing cyan eyes leaps between rooftops, trailing a cyan cable to a laptop." width="100%">
 </p>
 
-<h3 align="center">Skimmer is a coding agent for your Mac.<br>It runs on the AI subscription you already pay for.</h3>
+<h3 align="center">SkimpCode brings your coding agents together on Mac.<br>Antigravity, OpenRouter, local agents, Claude Code and Codex are all welcome.</h3>
 
 <p align="center">
+  <a href="https://skimpcode.pages.dev/">Visit SkimpCode</a> ·
   <a href="#-page-one">Read the comic</a> ·
+  <a href="#night-shift">Night Shift</a> ·
   <a href="#plug-in-the-plan-you-already-have">Use your plan</a> ·
   <a href="#tale-of-the-tape">Benchmark</a> ·
   <a href="#get-it">Get it</a> ·
@@ -13,7 +15,7 @@
 </p>
 
 > [!NOTE]
-> **Skimmer arrives in the next release.** To hear about it, choose **Watch → Custom → Releases** at the top of this page.
+> **Skimmer and Night Shift arrive in the next release.** To hear about it, choose **Watch → Custom → Releases** at the top of this page.
 
 ## 💥 Page one
 
@@ -28,7 +30,7 @@ It's 2 a.m. and checkout is frozen. Your agent finds the bug, then runs out of t
 
 <img src="art/page-2.webp" alt="Page two, Enter Skimmer. Skimmer passes a stack of papers from one robot to the next: 'New agent. Same thread.' Skimmer plugs a glowing cable into a robot: 'Plug in the plan you already have.' Skimmer slices a screen into four with a blade of light: 'Four angles. One bug.'" width="100%">
 
-- **Switch agents, keep the thread.** Start in Claude Code, finish in Codex. The task, the rules and the failed test go along.
+- **Switch agents, keep the thread.** Start in Antigravity, pass the thread to a model on OpenRouter, then check the fix locally with Ollama. The task, the rules and the failed test go along.
 - **Work four at a time.** Split the window into up to four chats and compare fixes side by side.
 - **Point at the problem.** Pick a button in the built-in browser and it lands in your prompt.
 
@@ -54,23 +56,31 @@ Signed in to more than one? Skimmer tries Antigravity, then Claude Code, then Co
 - **Checked before it's called done.** Skimmer looks over every file it changed and runs the matching tests. If something broke, it gets one more try. If it's still broken, Skimmer tells you.
 - **Rewind.** Open the diff behind any turn and undo it.
 
+## Night Shift
+
+Pin “Fix checkout on retry two” in **Settings → Night Shift**, set your wake time and leave SkimpCode open. Overnight builds use Claude Code or Codex. If both are available, one can take over when the other hits a limit.
+
+Project edits stay on a separate local branch. Autopilot can try finished pages on an unlocked, idle Mac. In the morning, open `REPORT.md` to see what’s **Done**, what **Needs you** and what’s **Unfinished**. Review the diff before applying changes.
+
+[See the sample morning report](https://skimpcode.pages.dev/#night)
+
 ## Tale of the tape
 
-<img src="art/tape.webp" alt="Comic-style bar chart, what one task costs, shorter is better. Skimmer: 11 cents, 18 of 18 passed. Claude Code with its default model: 26 cents, 24 of 24 passed. Claude Code with a smaller model: 11 cents, 16 of 18 passed." width="100%">
+<img src="art/tape.webp" alt="Comic-style bar chart, what one task costs, shorter is better. Skimmer: $0.006 per task, 7 of 7 passed. Claude Code default: $0.28 per task, 7 of 7 passed. Claude Code Sonnet: $0.12 per task, 7 of 7 passed." width="100%">
 
-We gave each agent the same six coding tasks. Hidden tests decided who passed.
+We gave each agent the same coding tasks in a fresh repository. Hidden tests decided who passed.
 
-| Agent | Passed | Cost per task | Time per task |
-| --- | --- | --- | --- |
-| **Skimmer** on a Claude plan | 18 of 18 | $0.11 | 24 seconds |
-| Claude Code, default model (Opus 5.5) | 24 of 24 | $0.26 | 34 seconds |
-| Claude Code, smaller model (Sonnet 5.5) | 16 of 18 | $0.11 | 22 seconds |
+| Agent | Passed | Avg cost per task | Avg time per task | Total tokens |
+| --- | --- | --- | --- | --- |
+| **Skimmer** | **7 of 7** | **$0.006** | **25 seconds** | **525k** |
+| Claude Code, default (Opus 5.5) | 7 of 7 | $0.28 | 37 seconds | 1.86M |
+| Claude Code, Sonnet 5.5 | 7 of 7 | $0.12 | 24 seconds | 1.51M |
 
-Cost is what the same tokens would cost at API prices. On a subscription you don't pay it, but it shows how fast a task eats into your plan.
+Cost is what the same tokens would cost at API prices. On a subscription you don't pay it directly, but it shows how fast a task eats into your plan.
 
-**Skimmer used 59% less than Claude Code's default and passed everything.** Most of that comes from picking a smaller model for small jobs. Claude Code on that same smaller model cost the same, but failed the calculator task twice. Skimmer passed it all three times, once after its own check sent the work back.
+**Skimmer used 98% less API-equivalent cost, 72% fewer tokens, and finished 32% faster than Claude Code's default** while passing every hidden test. Skimmer locates relevant files on your Mac for zero tokens, trims startup bloat, and runs local syntax and targeted test checks before calling a turn done. It also passed an 8th unseen task (`autosave`, $0.006) before the baseline account hit its 5-hour quota cap mid-turn.
 
-**Small print:** these are six small tasks, so 18 against 16 could be luck. We have measured Skimmer on Claude only, not yet on Codex or Antigravity. [Every number and how we got it](benchmarks/RESULTS.md).
+**Small print:** this is 1 run per task on a small repository (~135 files), so it is noisy until multi-rep runs finish and gains are smaller on repos over 400 files. [Every number and how we got it](benchmarks/RESULTS.md).
 
 ## Get it
 
@@ -80,7 +90,7 @@ Cost is what the same tokens would cost at API prices. On a subscription you don
 | **Needs** | A Mac with Apple silicon |
 | **Skimmer** | In the next release |
 
-**Skimmer isn't in the current download, version 3.0.7.** Once the next release is out:
+**[Download SkimpCode 3.0.7 for Mac](https://github.com/Ship-Gate/skimpcode-downloads/releases/latest)**. Skimmer and Night Shift are coming in the next release. To try Skimmer once it ships, follow these steps.
 
 1. Download its ZIP from [Releases](../../releases).
 2. Drag the app into **Applications** and open it.
@@ -112,7 +122,5 @@ No. SkimpCode is independent, and none of them endorse or sponsor it. Their name
 
 <p align="center">
   <a href="PRIVACY.md">Privacy</a> ·
-  <a href="SECURITY.md">Security</a> ·
-  <a href="CONTRIBUTING.md">Helping out</a><br>
-  Free to use, not open source. All rights reserved.
+  <a href="SECURITY.md">Security</a>
 </p>
